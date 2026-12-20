@@ -1,0 +1,16 @@
+*
+!server.py
+!score.py
+!engine.py
+!requirements.txt
+!web/
+!web/*
+!mini/
+!mini/lib/
+!mini/lib/music.js
+!neural.py
+!models/
+!models/*
+!studio.py
+
+!lyriclib.py

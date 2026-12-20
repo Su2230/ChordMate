@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>ChordMate · 弹唱谱</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f5ef;
+      color: #1e322e;
+      font:
+        16px system-ui,
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    main {
+      max-width: 970px;
+      margin: auto;
+      padding: 24px;
+    }
+    header,
+    .bar,
+    .group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      margin-bottom: 45px;
+    }
+    strong {
+      font-size: 22px;
+      letter-spacing: -1px;
+    }
+    small,
+    label,
+    p {
+      color: #586d67;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      letter-spacing: -1.5px;
+      margin: 0;
+    }
+    h2 {
+      font-size: 21px;
+    }
+    section,
+    dialog {
+      background: white;
+      border: 1px solid #dce3dd;
+      border-radius: 20px;
+      padding: 24px;
+      margin: 20px 0;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      max-width: 100%;
+    }
+    button,
+    select {
+      border: 1px solid #d5ded8;
+      background: white;
+      padding: 9px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #eef6f1;
+    }
+    button.primary {
+      background: #146650;
+      color: white;
+      border-color: #146650;
+      padding: 12px 22px;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    audio {
+      width: 100%;
+      margin: 16px 0;
+    }
+    #file {
+      padding: 24px 12px;
+      background: #f5f8f5;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px dashed #9bb6aa;
+    }
+    #msg {
+      color: #a04428;
+    }
+    .line {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 24px 0;
+      align-items: flex-end;
+      gap: 0;
+    }
+    .unit {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      font-size: 21px;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      min-width: 0;
+    }
+    .unit b {
+      color: #a14329;
+      font-size: 17px;
+      height: 32px;
+      padding-right: 14px;
+      white-space: nowrap;
+    }
+    .unit i {
+      font: 12px system-ui;
+      color: #876757;
+      margin-left: 5px;
+    }
+    .unit button {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font-weight: 700;
+    }
+    .unit.hot {
+      background: #ffe7bd;
+      border-radius: 6px;
+    }
+    .bar {
+      justify-content: space-between;
+    }
+    .bar select {
+      margin-left: 4px;
+    }
+    #sheet {
+      padding: 8px 0;
+    }
+    .edit {
+      display: flex;
+      gap: 10px;
+      padding: 5px 0;
+      align-items: center;
+    }
+    .edit input,
+    dialog input {
+      padding: 8px;
+      min-width: 0;
+      border: 1px solid #cbd9d1;
+      border-radius: 7px;
+      flex: 1;
+    }
+    dialog {
+      margin: auto;
+      width: 360px;
+    }
+    dialog::backdrop {
+      background: #132d2566;
+    }
+    .neck {
+      position: relative;
+      width: 110px;
+      height: 132px;
+      margin: 35px auto 15px;
+      background:
+        repeating-linear-gradient(90deg, #556 0 1px, transparent 1px 22px),
+        repeating-linear-gradient(0deg, #556 0 1px, transparent 1px 33px);
+      border-right: 1px solid;
+      border-top: 1px solid;
+    }
+    .neck span {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      color: #146650;
+      font-weight: bold;
+    }
+    summary {
+      cursor: pointer;
+      padding: 15px 0;
+    }
+    #song {
+      word-break: break-word;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 550px) {
+      main {
+        padding: 15px;
+      }
+      section {
+        padding: 15px;
+      }
+      header {
+        margin-bottom: 25px;
+      }
+      .unit {
+        font-size: 18px;
+      }
+      .unit b {
+        font-size: 15px;
+      }
+    }
+    #timeline {
+      overflow-x: auto;
+      display: flex;
+      padding: 12px 0;
+      gap: 5px;
+      scrollbar-color: #a9bfb4 transparent;
+    }
+    #follow {
+      background: white;
+      position: sticky;
+      top: 0;
+      padding-top: 12px;
+      z-index: 2;
+    }
+    .tick {
+      flex: none;
+      padding: 6px 8px;
+      background: #f3f6f2;
+      border-left: 2px solid #adc8bc;
+      border-radius: 5px;
+    }
+    .tick button {
+      display: block;
+      font-size: 13px;
+      padding: 2px;
+      background: none;
+      border: none;
+      color: #586d67;
+      white-space: nowrap;
+    }
+    .tick .symbol {
+      font-size: 18px;
+      font-weight: 700;
+      color: #174d41;
+    }
+    .tick.hot {
+      background: #ffe7bd;
+      border-color: #d97942;
+    }
+    .tip {
+      font-size: 14px;
+      color: #a14329;
+    }
+    #meta {
+      border-top: 1px solid #eee;
+      padding-top: 14px;
+    }
+    @media print {
+      #follow,
+      #pause,
+      #meta {
+        display: none;
+      }
+    }
+  </style>
+  <style>
+    dialog {
+      width: min(94vw, 460px);
+      max-height: 92vh;
+      overflow: auto;
+    }
+    #splitPanel {
+      margin-top: 14px;
+      border-top: 1px solid #ddd;
+    }
+    #splitPanel[open] ~ .bar #apply {
+      display: none;
+    }
+    #splitPanel input {
+      margin: 6px 0;
+    }
+    #ideas button {
+      display: block;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    #split {
+      display: block;
+      margin-top: 10px;
+    }
+    #err {
+      color: #a14329;
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/studio.css" />
+  <main>
+    <header><strong><svg width="34" height="30" viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="4"><path d="M3 12v11M10 6v22M17 2v21M24 7v11M31 4v9"/></svg>ChordMate</strong><div class="group"><button id="importToggle" hidden>更换歌曲 / 设置</button><button id="focus" hidden>专注读谱</button><small>弹唱工作室</small></div></header>
+    <section id="intake">
+      <div class="cover"><span>CM &nbsp; / &nbsp; 04.1</span><div class="disc"></div><b>弹唱谱</b><em>GUITAR &nbsp;·&nbsp; VOICE</em></div>
+      <div class="setup"><h1>导入歌曲</h1>
+      <input
+        id="file"
+        type="file"
+        accept=".mp3,.wav,.flac,.m4a,.mp4,.mov,.mkv,.webm,.avi,.ogg,.aac"
+      /><small
+        >WAV / MP3 / M4A / FLAC / MP4 / MOV / MKV / WEBM 等 · 350 MB 以内</small
+      >
+      <audio id="audio" controls></audio>
+      <div class="tip" id="playinfo"></div>
+      <div class="group options">
+        <label
+          ><input type="checkbox" id="fine" checked /> 精细复核 · 双模型 +
+          节拍</label
+        >
+        <label
+          ><input type="checkbox" id="stem" /> 人声分离 · 首次下载约 38
+          MB</label
+        >
+      </div>
+      <div class="bar">
+        <div class="group">
+          <select id="mode">
+            <option value="simple">ChordNet · 弹唱</option>
+            <option value="rich">ChordNet · 扩展</option>
+            <option value="template">模板对照 · 含 5 / 9</option></select
+          ><select id="length">
+            <option value="30">前 30 秒</option>
+            <option value="600">整首 · 最长 10 分钟</option>
+          </select>
+          <label
+            >歌词
+            <select id="source">
+              <option value="off">仅和弦</option>
+              <option value="auto">优先搜歌词，找不到再听写</option>
+              <option value="local">导入本地 LRC</option>
+              <option value="asr">仅 Whisper 听写</option>
+            </select></label
+          >
+        </div>
+        <button class="primary" id="run">生成弹唱谱</button>
+      </div>
+      <p>
+        仅上传有权使用的文件。文件发往本页所在服务，解码后删除；结果暂存约 30
+        分钟。点击生成即同意本次处理。
+      </p>
+      <div id="online" hidden>
+        <div class="group">
+          <label>歌名 <input id="trackName" maxlength="160" /></label
+          ><label>歌手 <input id="artist" maxlength="160" /></label>
+        </div>
+        <small
+          >请核对歌名和歌手，只有这两项会发给
+          LRCLIB。未匹配或连接失败时改用本地听写，首次需下载模型。</small
+        >
+      </div>
+      <div id="local" hidden>
+        选择 UTF-8 编码的同步歌词
+        <input id="lrc" type="file" accept=".lrc,.txt" />
+      </div>
+      <div id="msg" role="status"></div>
+    </div></section>
+    <section hidden id="result">
+      <div class="bar">
+        <h2 id="song"></h2>
+        <button id="clear">清除结果</button>
+      </div>
+      <div class="bar">
+        <label>估计原调<select id="key"></select></label
+        ><label>弹唱调<select id="target"></select></label
+        ><label><input type="checkbox" id="nums" checked />级数</label>
+      </div>
+      <details id="analysis"><summary>分析详情与换弦复查</summary><p id="meta"></p>
+      <div id="stats"></div>
+      <div id="checklist"></div>
+      <div class="group">
+        <button id="reviewNext">复查换弦</button
+        ><button id="undo" disabled>撤销拆分</button
+        ><small>◇ 可能有换弦，点和弦可试听、拆分</small>
+      </div>
+      </details><div id="follow">
+        <div class="bar">
+          <b id="now">和弦时间线</b
+          ><label><input type="checkbox" id="track" checked /> 播放跟随</label>
+        </div>
+        <div id="timeline"></div>
+      </div>
+      <small>点时间试听，点和弦看指法或修正。· 建议核对　N 无明确和弦</small>
+      <div class="bar">
+        <h2>弹唱谱</h2>
+        <div class="group">
+          <label
+            >速度
+            <select id="speed">
+              <option value=".65">0.65×</option>
+              <option value=".8">0.8×</option>
+              <option value="1" selected>原速</option>
+            </select></label
+          ><button id="loop">循环本段</button>
+        </div>
+        <button id="pause">播放 / 暂停</button>
+      </div>
+      <div class="tools"><details id="lyricOptions"><summary>歌词来源与时间校准</summary><p id="warn"></p>
+      <div id="timing" hidden>
+        <label
+          >歌词偏移（秒）
+          <input
+            type="number"
+            id="shift"
+            min="-600"
+            max="600"
+            step=".1"
+            style="width: 100px"
+        /></label>
+        <button id="adjust">应用偏移</button>
+        <button id="anchor">用播放位置对齐第一句</button>
+        <p>正数让歌词更晚出现。调整会重排歌词，请先调时间再改字。</p>
+        <span id="offsetMessage"></span>
+      </div>
+      </details>
+      <details id="fingers"><summary>吉他指法</summary><div id="shapes"></div></details>
+      <details id="breaks">
+        <summary>编辑分行与歌词</summary>
+        <p>
+          回车分句，删除换行可合并。也可粘贴本段正确歌词。会替换手动改过的文字，保留和弦修改。未匹配的字按相邻时间估算。
+        </p>
+        <textarea
+          id="ref"
+          rows="6"
+          maxlength="4000"
+          style="width: 100%; font: inherit"
+        ></textarea
+        ><button id="align">重新排谱</button><span id="note"></span>
+      </details>
+      </div><div id="sheet"></div>
+      <details>
+        <summary>校对歌词与原调和弦</summary>
+        <div id="editor"></div>
+      </details>
+      <div class="group">
+        <button id="csv">导出和弦 CSV</button
+        ><button id="save">保存谱面 JSON</button
+        ><button id="print">打印 / PDF</button>
+      </div>
+    </section>
+    <dialog id="dialog">
+      <h2 id="title"></h2>
+      <div id="chart"></div>
+      <p id="alt"></p>
+      <label>修改原调和弦 <input id="chord" maxlength="16" /></label>
+      <details id="splitPanel">
+        <summary>复查与拆分这段</summary>
+        <div id="ideas"></div>
+        <label
+          >换弦时刻（全曲秒数）<input type="number" step=".01" id="point"
+        /></label>
+        <input id="slider" type="range" step=".01" style="width: 100%" />
+        <div class="group">
+          <button id="listen">试听前后</button
+          ><button id="here">取播放位置</button>
+        </div>
+        <p>前段使用上方原调和弦。后段填入新和弦。</p>
+        <label
+          >后段原调和弦
+          <input id="after" maxlength="16" placeholder="例如 Cmaj7"
+        /></label>
+        <button class="primary" id="split">在此拆分</button>
+      </details>
+      <p id="err"></p>
+      <div class="bar">
+        <button id="cancel">关闭</button
+        ><button id="apply" class="primary">应用</button>
+      </div>
+    </dialog>
+  </main>
+  <style>
+    @media print {
+      header,
+      h1,
+      main > p,
+      section:first-of-type,
+      button:not(.unit button),
+      details,
+      #warn,
+      small {
+        display: none !important;
+      }
+      section {
+        border: 0;
+        padding: 0;
+      }
+      .line {
+        break-inside: avoid;
+      }
+    }
+  </style>
+  <script src="/lib/music.js"></script>
+  <script src="/assets/app.js"></script>
+</html>

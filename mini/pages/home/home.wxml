@@ -1,0 +1,31 @@
+<view class="title">ChordMate　/　弹唱谱</view>
+<view class="card">
+<button disabled="{{busy}}" bindtap="choose">{{file ? file.name : '选择聊天中的音视频'}}</button>
+<view class="tip">MP3 / WAV / M4A / FLAC / MP4 / MOV 等 · 350 MB 以内</view>
+<view class="row">整首分析（关闭时只听前 30 秒）<switch color="#174fe2" checked="{{full}}" data-k="full" bindchange="toggle"/></view>
+<view class="row">扩展和弦<switch color="#174fe2" checked="{{rich}}" data-k="rich" bindchange="toggle"/></view>
+<view class="row">自动听写<switch color="#174fe2" checked="{{asr}}" data-k="asr" bindchange="toggle"/></view>
+<button class="green" loading="{{busy}}" disabled="{{busy || !file}}" bindtap="run">生成弹唱谱</button>
+<button wx:if="{{!busy && !file}}" bindtap="example">查看离线示例谱</button>
+<view class="tip">{{msg}}</view>
+<view wx:if="{{file}}" class="row"><text bindtap="pause">暂停试听</text><text bindtap="reset">清除任务</text></view>
+</view>
+<view class="card" wx:if="{{ready}}">
+<view class="row"><picker range="{{keys}}" bindchange="original">原调 {{key}} ▾</picker><picker range="{{targets}}" bindchange="transpose">弹唱调 {{target}} ▾</picker></view>
+<view class="tip">· 待核对　— 延音或间奏</view>
+<view class="line" wx:for="{{lines}}" wx:for-item="line" wx:for-index="i">
+<view wx:for="{{line}}" wx:for-item="u" wx:for-index="j" class="unit">
+<view class="ch" data-i="{{i}}" data-j="{{j}}" bindtap="edit">{{u.name}} <text wx:if="{{u.num}}">{{u.num}}级{{u.review?' ·':''}}</text></view>
+<view data-i="{{i}}" data-j="{{j}}" data-t="{{u.start}}" bindtap="seek" bindlongpress="edit">{{u.text}}</view>
+</view></view>
+<textarea wx:if="{{!demo}}" maxlength="4000" model:value="{{ref}}" placeholder="可粘贴本段正确歌词，按行排谱"/>
+<button wx:if="{{!demo}}" bindtap="align">重新对齐并替换歌词</button>
+<button bindtap="copy">复制弹唱谱</button></view>
+<view class="overlay" wx:if="{{editing}}"><view class="card">
+<view class="title">{{name || '校对歌词'}}</view>
+<view wx:if="{{chart}}" class="neck"><text wx:for="{{chart.marks}}" style="left:{{item.x}}%;top:{{item.s?-14:item.y}}%">{{item.s || '●'}}</text></view>
+<view class="tip" wx:if="{{chart}}">第 {{chart.base}} 品起 · 六弦到一弦</view>
+<view wx:if="{{has}}">原调和弦<input model:value="{{c}}" maxlength="16"/></view>
+歌词<input model:value="{{w}}"/>
+<view class="row"><button bindtap="close">关闭</button><button class="green" bindtap="save">保存</button></view>
+</view></view>

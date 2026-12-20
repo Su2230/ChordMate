@@ -1,0 +1,10 @@
+numpy>=1.26,<3
+scipy>=1.12,<2
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.20
+imageio-ffmpeg>=0.6
+faster-whisper>=1.1,<2
+opencc-python-reimplemented==0.1.7
+librosa==0.11.0
+onnxruntime>=1.22,<2

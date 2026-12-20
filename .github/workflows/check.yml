@@ -1,0 +1,21 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt httpx
+      - run: python -m unittest discover -s tests
+      - run: node tests/music.js
+      - run: node tests/shapes.js
+      - run: node --check mini/pages/home/home.js
+      - run: node --check web/app.js

@@ -1,0 +1,16 @@
+page{background:#f5f7fb;color:#122344;padding:36rpx;box-sizing:border-box;font-size:28rpx}
+.title{font-size:42rpx;font-weight:bold;margin:32rpx 0}
+.card{background:white;border-radius:12rpx;padding:32rpx;margin:24rpx 0}
+.row,.line,.overlay{display:flex;align-items:center;justify-content:space-between;margin:28rpx 0}
+button{font-size:28rpx;word-break:break-all}
+button.green{background:#174fe2;color:white}
+.tip{color:#526382;font-size:24rpx;margin:20rpx 0}
+.line{border-bottom:1px solid #dae2f0;flex-wrap:wrap;justify-content:flex-start}
+.unit{font-size:34rpx;margin:14rpx 0;white-space:pre-wrap}
+.ch{height:50rpx;font-size:30rpx;color:#174fe2;font-weight:bold;padding-right:16rpx}
+.ch text{font-size:22rpx}
+.overlay{position:fixed;top:0;bottom:0;left:0;right:0;background:#142e2777;margin:0;justify-content:center}
+.overlay .card{width:76%;max-height:85vh;overflow:auto}
+input{padding:18rpx;background:#f5f7fb;margin:12rpx 0}
+.neck{position:relative;width:220rpx;height:264rpx;margin:65rpx auto 20rpx;background:repeating-linear-gradient(90deg,#556 0 2rpx,transparent 2rpx 44rpx),repeating-linear-gradient(0deg,#556 0 2rpx,transparent 2rpx 66rpx);border-right:2rpx solid;border-top:2rpx solid}
+.neck text{position:absolute;transform:translate(-50%,-50%);color:#174fe2}
